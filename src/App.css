@@ -198,3 +198,16 @@
   background: #f0fff4;
   color: #1b4332;
 }
+.agregar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.agregar input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid #2f855a;
+  font-size: 16px;
+}

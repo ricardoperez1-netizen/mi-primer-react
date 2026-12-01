@@ -7,20 +7,48 @@ import Tarjeta from './Tarjeta'
 
 function App() {
   const [count, setCount] = useState(0)
+    const [plantas, setPlantas] = useState([
+    { id: 1, emoji: '🪷', nombre: 'Nenúfar', descripcion: 'Flores que flotan sobre el agua.' },
+    { id: 2, emoji: '🌿', nombre: 'Colocasia', descripcion: 'Hojas grandes en forma de corazón.' },
+    { id: 3, emoji: '🍃', nombre: 'Lenteja de agua', descripcion: 'Pequeñita y crece muy rápido.' },
+  ])
+  const [nuevaPlanta, setNuevaPlanta] = useState('')
+
+  function agregarPlanta() {
+    if (nuevaPlanta.trim() === '') return
+    const planta = { id: Date.now(), emoji: '🌱', nombre: nuevaPlanta, descripcion: 'Planta nueva en mi colección.' }
+    setPlantas([...plantas, planta])
+    setNuevaPlanta('')
+  }
+
+  function borrarPlanta(id) {
+    setPlantas(plantas.filter((p) => p.id !== id))
+  }
 
   return (
     <>
       <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+                <div className="agregar">
+          <input
+            value={nuevaPlanta}
+            onChange={(e) => setNuevaPlanta(e.target.value)}
+            placeholder="Nombre de la planta"
+          />
+          <button onClick={agregarPlanta}>➕ Agregar</button>
         </div>
-        <div>
-          <h1>Hola, soy Ricardo y estoy aprendiendo React 🌿</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+
+        <p>Tienes {plantas.length} plantas en tu colección</p>
+
+        <div className="tarjetas">
+          {plantas.map((p) => (
+            <Tarjeta
+              key={p.id}
+              emoji={p.emoji}
+              nombre={p.nombre}
+              descripcion={p.descripcion}
+              onBorrar={() => borrarPlanta(p.id)}
+            />
+          ))}
         </div>
         <button
           type="button"
