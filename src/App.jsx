@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -7,12 +7,20 @@ import Tarjeta from './Tarjeta'
 
 function App() {
   const [count, setCount] = useState(0)
-    const [plantas, setPlantas] = useState([
-    { id: 1, emoji: '🪷', nombre: 'Nenúfar', descripcion: 'Flores que flotan sobre el agua.' },
-    { id: 2, emoji: '🌿', nombre: 'Colocasia', descripcion: 'Hojas grandes en forma de corazón.' },
-    { id: 3, emoji: '🍃', nombre: 'Lenteja de agua', descripcion: 'Pequeñita y crece muy rápido.' },
-  ])
+     const [plantas, setPlantas] = useState(() => {
+    const guardadas = localStorage.getItem('mis-plantas')
+    if (guardadas) return JSON.parse(guardadas)
+    return [
+      { id: 1, emoji: '🪷', nombre: 'Nenúfar', descripcion: 'Flores que flotan sobre el agua.' },
+      { id: 2, emoji: '🌿', nombre: 'Colocasia', descripcion: 'Hojas grandes en forma de corazón.' },
+      { id: 3, emoji: '🍃', nombre: 'Lenteja de agua', descripcion: 'Pequeñita y crece muy rápido.' },
+    ]
+  })
   const [nuevaPlanta, setNuevaPlanta] = useState('')
+  
+  useEffect(() => {
+    localStorage.setItem('mis-plantas', JSON.stringify(plantas))
+  }, [plantas])
 
   function agregarPlanta() {
     if (nuevaPlanta.trim() === '') return
@@ -28,7 +36,11 @@ function App() {
   return (
     <>
       <section id="center">
-                <h1>Mi colección de plantas acuáticas 🌿</h1>
+                        <header className="encabezado">
+          <span className="icono">🪷</span>
+          <h1 className="titulo">Mi catálogo de plantas acuáticas</h1>
+          <p className="subtitulo">Garden Oaxaca · cultivadas con amor 🌿</p>
+        </header>
                 <div className="agregar">
           <input
             value={nuevaPlanta}
