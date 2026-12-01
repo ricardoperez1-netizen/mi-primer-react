@@ -28,13 +28,15 @@ function App() {
   return (
     <>
       <section id="center">
+                <h1>Mi colección de plantas acuáticas 🌿</h1>
                 <div className="agregar">
           <input
             value={nuevaPlanta}
             onChange={(e) => setNuevaPlanta(e.target.value)}
             placeholder="Nombre de la planta"
+                        onKeyDown={(e) => e.key === 'Enter' && agregarPlanta()}
           />
-          <button onClick={agregarPlanta}>➕ Agregar</button>
+            <button onClick={agregarPlanta}>➕ Agregar</button>
         </div>
 
         <p>Tienes {plantas.length} plantas en tu colección</p>
@@ -57,11 +59,6 @@ function App() {
         >
            Plantas regadas: {count}
         </button>
-        <div className="tarjetas">
-          <Tarjeta emoji="🪷" nombre="Nenúfar" descripcion="Flores que flotan sobre el agua. Necesita mucho sol." />
-          <Tarjeta emoji="🌿" nombre="Colocasia" descripcion="Hojas grandes en forma de corazón. Le gusta la humedad." />
-          <Tarjeta emoji="🍃" nombre="Lenteja de agua" descripcion="Pequeñita y crece muy rápido. Ideal para estanques." />
-        </div>
       </section>
 
       <div className="ticks"></div>
