@@ -2,8 +2,7 @@
 
 App web hecha con **React** para llevar el control de mi colección de plantas acuáticas de **Garden Oaxaca**, con el clima de Oaxaca en tiempo real para saber cuándo revisar el agua.
 
-🌐 **Ver la app en vivo:** [(https://mi-primer-react-sooty.vercel.app/)]
-
+🌐 **Ver la app en vivo:** https://mi-primer-react-sooty.vercel.app/
 ## ✨ Funciones
 
 - 🌱 Agregar plantas con botón o con la tecla Enter
