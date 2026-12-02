@@ -4,7 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import Tarjeta from './Tarjeta'
-
+import Clima from './Clima'
 function App() {
   const [count, setCount] = useState(0)
      const [plantas, setPlantas] = useState(() => {
@@ -37,6 +37,7 @@ function App() {
     <>
       <section id="center">
                         <header className="encabezado">
+                                  <Clima />
           <span className="icono">🪷</span>
           <h1 className="titulo">Mi catálogo de plantas acuáticas</h1>
           <p className="subtitulo">Garden Oaxaca · cultivadas con amor 🌿</p>

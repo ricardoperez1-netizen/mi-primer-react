@@ -219,7 +219,10 @@
 
 .icono {
   font-size: 56px;
-  display: inline-block;
+  display: block;
+  line-height: 1.2;
+  height: 72px;
+  margin: 0 auto 4px;
   animation: flotar 3s ease-in-out infinite;
 }
 
@@ -248,4 +251,16 @@
 @keyframes flotar {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+.clima {
+  background: linear-gradient(135deg, #0c4a6e, #115e59);
+  border-radius: 14px;
+  padding: 12px 20px;
+  color: #e0f2fe;
+  text-align: center;
+}
+
+.consejo {
+  font-weight: 700;
+  color: #86efac;
 }
