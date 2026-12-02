@@ -1,16 +1,49 @@
-# React + Vite
+# 🪷 Mi catálogo de plantas acuáticas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App web hecha con **React** para llevar el control de mi colección de plantas acuáticas de **Garden Oaxaca**, con el clima de Oaxaca en tiempo real para saber cuándo revisar el agua.
 
-Currently, two official plugins are available:
+🌐 **Ver la app en vivo:** [TU-LINK-AQUI](https://mi-primer-react-sooty.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Funciones
 
-## React Compiler
+- 🌱 Agregar plantas con botón o con la tecla Enter
+- 🗑️ Borrar plantas de la colección
+- 💾 Las plantas se guardan en el navegador (no se pierden al recargar)
+- 🌤️ Clima actual de Oaxaca: temperatura, humedad y lluvia
+- 🚿 Consejo automático: avisa si toca revisar el agua de las plantas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologías
 
-## Expanding the Oxlint configuration
+- [React](https://react.dev/) 19
+- [Vite](https://vite.dev/)
+- [Open-Meteo API](https://open-meteo.com/) para el clima
+- Publicado en [Vercel](https://vercel.com/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🧠 Lo que aprendí
+
+| Concepto | Dónde lo usé |
+|---|---|
+| Componentes y props | `Tarjeta.jsx` recibe nombre, emoji y descripción |
+| Estado con `useState` | La lista de plantas y la caja de texto |
+| Listas con `map` y `filter` | Mostrar y borrar plantas |
+| `useEffect` + `localStorage` | Guardar las plantas en el navegador |
+| `fetch` a una API | `Clima.jsx` trae el clima de Oaxaca |
+| Git y GitHub | Commits con Conventional Commits y despliegue en Vercel |
+
+## 🚀 Cómo correrlo en tu computadora
+
+```bash
+git clone https://github.com/ricardoperez1-netizen/mi-primer-react.git
+cd mi-primer-react
+npm install
+npm run dev
+```
+
+Abre http://localhost:5173
+
+## 👤 Autor
+
+**Ricardo Pérez Hernández**: estudiante de Ingeniería en Sistemas Computacionales en Oaxaca, aprendiendo React y React Native.
+
+- GitHub: [@ricardoperez1-netizen](https://github.com/ricardoperez1-netizen)
+- Proyecto relacionado: [Garden Oaxaca](https://ricardoperez1-netizen.github.io/garden-oaxaca/)
